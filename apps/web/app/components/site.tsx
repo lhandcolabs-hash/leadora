@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, Menu, Moon, Sun } from "lucide-react";
-import logo from "../../../../assets/leadora-logo.png";
+import lightLogo from "../../../../assets/website/leadora-light.png";
+import darkLogo from "../../../../assets/website/leadora-dark.png";
 import {
   ActionLink,
   Button,
@@ -18,15 +19,19 @@ const siteLinks = [
 function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <a href="/" aria-label="LEADORA home" className="brand">
-      <img
-        src={logo.src}
-        width={logo.width}
-        height={logo.height}
-        alt="LEADORA"
-        loading={footer ? "lazy" : "eager"}
-        fetchPriority={footer ? undefined : "low"}
-        decoding="async"
-      />
+      {[lightLogo, darkLogo].map((logo) => (
+        <img
+          key={logo.src}
+          className={logo === lightLogo ? "brand-light" : "brand-dark"}
+          src={logo.src}
+          width={logo.width}
+          height={logo.height}
+          alt="LEADORA"
+          loading={footer ? "lazy" : "eager"}
+          fetchPriority={footer ? undefined : "low"}
+          decoding="async"
+        />
+      ))}
     </a>
   );
 }

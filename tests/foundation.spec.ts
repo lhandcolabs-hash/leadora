@@ -54,7 +54,8 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
         await logo.evaluate(
           (element) => (element as HTMLImageElement).naturalWidth,
         ),
-      ).toBe(2048);
+      ).toBe(584);
+      await expect(logo).toHaveClass(`brand-${colorScheme}`);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);

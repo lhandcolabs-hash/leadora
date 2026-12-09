@@ -80,3 +80,29 @@ for (const colorScheme of ["light", "dark"] as const) {
     expect(ratio).toBeGreaterThanOrEqual(3);
   });
 }
+
+test("header and footer use the selected transparent logo across navigation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  for (const theme of ["dark", "light", "dark"] as const) {
+    for (const region of ["banner", "contentinfo"] as const) {
+      const home = page
+        .getByRole(region)
+        .getByRole("link", { name: "LEADORA home" });
+      const image = home.getByRole("img", { name: "LEADORA" });
+      await expect(image).toHaveClass(`brand-${theme}`);
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          image.evaluate((img) => (img as HTMLImageElement).naturalHeight),
+        )
+        .toBe(156);
+      await expect(home).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(home).toHaveCSS("box-shadow", "none");
+    }
+    await page.getByRole("button", { name: "Dark theme" }).click();
+    await page.goto("/docs/");
+  }
+});

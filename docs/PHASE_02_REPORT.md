@@ -1,38 +1,42 @@
-# LEADORA · Phase 02 owner review
+# LEADORA · Phase 02 final branding review
 
-## Current polish revision · 9 December 2026
+The owner-supplied website logo is integrated in the navbar and footer across the homepage, docs and branded 404. This revision follows `b8f05df92756c587a1e0fc81c1ba1942495d891b` directly on `feat/phase-02-public-site`. The owner approved the production preview. The public history omits private review references and identifying source-image metadata.
 
-**Status: visual refinements and regression verification complete. Website logo correction pending.** This revision extends the approved `f632c7ef011be5004c9f6eff319bbcba83ac571d` commit directly on `feat/phase-02-public-site`. The owner-only review Page includes the SHA of the packaged revision, the Windows preview ZIP and six full-page captures.
+### Artwork verification
 
-The navbar uses responsive header height and more consistent link spacing. The hero has tighter spacing below its headline, a slightly more open letter spacing and equal-width actions on narrow phones. Dividers group the workflow steps. Footer spacing scales with screen width. The primary action's 2px hover movement follows the reduced-motion preference. The approved palette, Outfit and Inter, static homepage, local font preload and Phase 01 Worker are preserved.
+- The owner ZIP contained `LEADORA Primary Logo.png` (152,331 bytes). The public source copy under `assets/website/` retains identical RGBA pixels and omits identifying metadata. Its SHA-256 is `a1565a15bbaa895a88918378c4b44b71ff41b619eec065681507c8c6b06554c6`. The private original has SHA-256 `3e5fa3f8c14ce201155f3402cfe8ae9c1a9cc7af845486cb20f7c1ea5af94b8f`.
+- The source is 2000 × 2000 RGBA, with alpha values from 0 to 255 and 3,863,153 fully transparent pixels. Cropping to its alpha bounds, x = 260–1719 and y = 809–1198 inclusive, retained the entire monogram, wordmark and parent-company attribution. Both web PNGs use the resulting aspect ratio at 584 × 156 pixels.
+- The dark-mode PNG preserves the supplied colors and weighs 33,029 bytes. For the light-mode PNG (38,664 bytes), only the lettering beyond the transparent gap to the right of the monogram was recolored Midnight Burgundy (#351016). Both derivatives have identical alpha and matching monogram pixels. The official identity file `assets/leadora-logo.png` retains SHA-256 `57f5af81ab908648c692a6e64535d9469df637a37a66dfdf8772ba809b454754`.
+- The background, rounded plate and artificial clipping are gone. The logo link keeps its accessible name, focus outline and touch target. CSS selects the visible image using the existing system and saved theme rules. Both small images can be fetched eagerly at low priority in the navbar. The footer uses lazy loading and reuses the same immutable URLs. No runtime dependencies, homepage hydration, font changes or new scripts were introduced.
 
-### Website logo status
+### Regression and security results
 
-The owner approved separate website artwork for the navbar and footer in both themes. The dark theme requires the supplied white wordmark and the light theme requires a transparent dark wordmark with the same monogram, proportions and attribution. The inline rendition was visible. The source PNG was unavailable in the workspace, so its alpha channel and source pixels could not be verified. The current screenshots and export still show the previous white logo plate. Completing this item requires the original website PNG. The original brand asset and its exported copy retain SHA-256 `57f5af81ab908648c692a6e64535d9469df637a37a66dfdf8772ba809b454754`.
+All 15 unit tests and 28 Chromium browser tests passed. The existing 27 browser checks were retained, with the earlier logo-dimensions assertion updated to the new derivative. The additional test checks the visible navbar and footer artwork, its decoded height, transparent link background and absence of shadow across theme toggles and navigation. All seven approved widths (320, 375, 390, 768, 1024, 1440 and 1920 CSS pixels) passed in both themes. The tooltip hover and Escape tests, named theme control and focus contrast tests passed. Axe reported zero violations for the selected WCAG A/AA checks on the scanned states.
 
-### Verification of this revision
+Prettier, zero-warning ESLint, strict TypeScript, the Next.js production export, the Worker dry run, actionlint and Git whitespace checks passed. npm audit reported zero known vulnerabilities. Gitleaks scanned the available history and current source snapshot with zero findings. The Worker, shared contracts, package lockfile, CSP generator, theme script and original identity file match the parent commit.
 
-- All 15 unit tests and 27 Chromium browser tests passed. The suite retains all 24 baseline browser tests and adds three regressions. Tooltip content remained visible under the pointer and dismissed with Escape for pointer and keyboard users. The named theme control's computed focus indicator reached at least 3:1 contrast against the header in both themes.
-- Browser checks covered 320, 375, 390, 768, 1024, 1440 and 1920 CSS pixels in both themes. Axe reported zero violations under the selected WCAG 2.0–2.2 A/AA rules in the scanned states. Physical devices, manual screen-reader use, Firefox and WebKit remain outside the verified coverage.
-- Prettier, ESLint, strict TypeScript, the production static export, the Worker dry run and workflow validation passed. npm audit reported zero known vulnerabilities. Gitleaks found no secrets in available Git history or the source snapshot. No package or lockfile changed.
-- PR readiness awaits the logo correction and owner review. Hosted CI and production behavior remain unverified. The proposed AGPL-3.0 license and the private vulnerability reporting channel still need owner confirmation. Keep sensitive reports out of public issues.
+### Production homepage performance
 
-### Lighthouse on the polished export
-
-Six cold production-homepage navigations used Lighthouse 13.4.0, Chromium 156.0.8078.79, the stock mobile and desktop profiles, simulated throttling and the same loopback preview server. Metrics are per navigation. Medians are computed per column.
+Three fresh Lighthouse 13.4.0 navigations per profile used Chromium 156.0.8078.79 and the same production loopback preview, stock mobile and desktop simulated throttling, and an uncompressed server. Each pair of runs alternated mobile and desktop after the browser suite finished. Values below come from the JSON reports. Each median is computed separately.
 
 | Profile | Run        | Performance |     LCP |  TBT |    CLS |
 | ------- | ---------- | ----------: | ------: | ---: | -----: |
 | Mobile  | 1          |          99 | 1.961 s | 0 ms | 0.0000 |
-| Mobile  | 2          |          99 | 1.966 s | 0 ms | 0.0000 |
-| Mobile  | 3          |          99 | 1.959 s | 0 ms | 0.0000 |
+| Mobile  | 2          |          99 | 1.961 s | 0 ms | 0.0000 |
+| Mobile  | 3          |          99 | 1.887 s | 0 ms | 0.0000 |
 | Mobile  | **Median** |          99 | 1.961 s | 0 ms | 0.0000 |
-| Desktop | 1          |         100 | 0.451 s | 0 ms | 0.0005 |
-| Desktop | 2          |         100 | 0.455 s | 0 ms | 0.0005 |
-| Desktop | 3          |         100 | 0.447 s | 0 ms | 0.0005 |
-| Desktop | **Median** |         100 | 0.451 s | 0 ms | 0.0005 |
+| Desktop | 1          |         100 | 0.447 s | 0 ms | 0.0005 |
+| Desktop | 2          |         100 | 0.445 s | 0 ms | 0.0005 |
+| Desktop | 3          |         100 | 0.446 s | 0 ms | 0.0005 |
+| Desktop | **Median** |         100 | 0.446 s | 0 ms | 0.0005 |
 
-Lighthouse identified `p.hero-summary` as the LCP element on mobile and `h1` on desktop. Both are hero text. Cold transfer was approximately 337 KiB. Accessibility, Best Practices and SEO each scored 100 on every run. These measurements apply to this build with the existing logo. Repeat after integrating the supplied artwork.
+The mobile LCP element was `p.hero-summary`. The desktop LCP element was `h1`. Median cold transfer was 212.4 KiB, down from 336.6 KiB on the previous polish build. Accessibility, Best Practices and SEO scored 100 across all six runs.
+
+### Owner review and limits
+
+The preview ZIP includes the complete production export, Windows launcher, screenshots, report and measurement JSON. Extract the ZIP, then double-click `scripts\preview.cmd` with Node.js 24 LTS installed. The launcher requires no npm packages. The extracted server was checked on Linux. Native Windows launcher execution, screen-reader testing, Firefox, WebKit and real-user performance remain unverified. The six screenshots use desktop (1440 × 1000), tablet (768 × 1024) and mobile (390 × 844) viewports in both themes.
+
+The owner approved opening the Phase 02 pull request. Hosted CI, production hosting and private vulnerability intake still need verification before release. The proposed AGPL-3.0 license and a private disclosure channel need owner confirmation. Keep sensitive reports out of public issues. The earlier `76074d3` worktree remains unavailable for a direct comparison.
 
 ## Approved baseline and reconciliation record
 
