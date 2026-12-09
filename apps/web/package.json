@@ -1,0 +1,25 @@
+{
+  "private": true,
+  "name": "@leadora/web",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@fontsource-variable/outfit": "5.3.1",
+    "@fontsource-variable/inter": "5.3.1",
+    "@leadora/ui": "0.1.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.5",
+    "postcss": "8.5.34",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
+  }
+}

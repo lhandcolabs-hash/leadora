@@ -1,0 +1,10 @@
+@theme {
+  --color-burgundy: #351016;
+  --color-crimson: #a52e36;
+  --color-coral: #e25454;
+  --color-warm-coral: #ff806a;
+  --color-peach: #ffb29d;
+  --color-blush: #ffe5de;
+  --font-sans: "Inter Variable", sans-serif;
+  --font-display: "Outfit Variable", sans-serif;
+}

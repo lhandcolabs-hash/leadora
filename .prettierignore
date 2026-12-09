@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+dist
+.wrangler
+test-results
+playwright-report
+package-lock.json
+**/next-env.d.ts
+apps/web/public/licenses
+AGENTS.md
+START_HERE.md
+PHASE_01_PROMPT.md
+docs/BLUEPRINT.md
+docs/DESIGN.md
+docs/SECURITY.md
+docs/ROADMAP.md
