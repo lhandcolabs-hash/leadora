@@ -11,6 +11,10 @@ export const protectRequest: MiddlewareHandler = async (context, next) => {
   context.header("X-Content-Type-Options", "nosniff");
   context.header("Referrer-Policy", "no-referrer");
   context.header(
+    "Permissions-Policy",
+    "camera=(), geolocation=(), microphone=()",
+  );
+  context.header(
     "Content-Security-Policy",
     "default-src 'none'; frame-ancestors 'none'",
   );

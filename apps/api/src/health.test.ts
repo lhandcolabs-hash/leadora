@@ -10,6 +10,9 @@ describe("local Worker health", () => {
     });
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(response.headers.get("permissions-policy")).toBe(
+      "camera=(), geolocation=(), microphone=()",
+    );
     expect(response.headers.get("access-control-allow-origin")).toBeNull();
   });
 

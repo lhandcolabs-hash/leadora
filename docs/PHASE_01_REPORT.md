@@ -4,6 +4,47 @@
 
 The foundation page displays “Discover. Qualify. Connect. Grow.” with the supplied LEADORA logo, LH & Co. Labs branding, the six approved colors, and self-hosted Outfit and Inter. The Worker exposes one local liveness resource. Shared packages own its HTTP contract and the design tokens. The implementation uses no customer data, provider account or paid service.
 
+## Final owner review · 9 December 2026
+
+**Ready for a GitHub pull request.** The review compared all 37 changed files in `f06859a` with their parent baseline `0b76b2b`. The starting tree was clean. Two Phase 01 defects were corrected. The local acceptance checks pass with those corrections.
+
+- **Worker headers.** The approved security baseline includes a permissions policy. The Worker now disables camera, geolocation and microphone on its JSON responses. The health test asserts the policy.
+- **Accessibility checks.** The smoke test included WCAG 2.1/2.2 AA tags but omitted their Level A tags. The original selection excluded axe’s label-in-name rule. The revised selection covers both levels across WCAG 2.0–2.2. Manual accessibility review remains due in Phase 02.
+
+**Review changes (4 files):** `apps/api/src/http.ts`, `apps/api/src/health.test.ts`, `tests/foundation.spec.ts`, and this report. The manifests, lockfile and approved logo match the reviewed implementation.
+
+### Independent verification
+
+| Area                      | Evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Reproducibility and build | A fresh export of the commit installed 252 packages with `npm ci --ignore-scripts`. Formatting, ESLint, strict TypeScript, Vitest, both builds and Playwright passed on the original tree and after the fixes. The corrected Worker bundled to 131.74 KiB gzip in Wrangler dry-run.                                                                                                                                                                                                                                                                                                  |
+| Tests and API boundary    | 11 unit and 5 smoke tests passed. Chromium exercised four widths from 320 to 1920 px with zero reported axe violations. Separate HTTP checks against local Wrangler verified missing/same-origin headers (200), foreign origin (403), request body (413), unknown resource (404), and invalid local binding (503). Security headers were present across those responses. The exception unit test verified a generic 500 and exactly one log containing only a fixed event and status.                                                                                                |
+| Source and assets         | Reviewed all 45 tracked paths. The sole tracked environment example contains a placeholder. Gitleaks 8.24.2 found no secrets in local Git history, the tracked source snapshot or a separate lockfile scan. All 381 separately resolved registry archives have SHA-512 integrity and credential-free npm registry URLs. The other six third-party entries are bundled inside parent archives. Original baseline, current source and exported logo share the SHA-256 recorded below.                                                                                                  |
+| Architecture and scope    | Static HTML for home and 404, locally resolved assets, and a separate Hono fetch handler fit the planned Pages/Worker split. The two shared packages have actual consumers. No application persistence, provider calls, metrics, auth or outreach actions are claimed. Same-origin routing, D1/Drizzle and the separate SQLite adapter remain design decisions for later implementation.                                                                                                                                                                                             |
+| CI and cost               | Actionlint 1.7.7 passed. The workflow uses a read-only contents permission, immutable action references, disabled checkout credential persistence, full history, and a checksum-verified Gitleaks binary. It installs the lockfile with lifecycle scripts disabled, audits dependencies, and runs formatting, lint, types, unit tests, dry-run/static builds and Chromium smoke tests. It requires no paid integration, production credentials or Cloudflare account. Hosted runner usage is subject to the repository’s Actions allowance. The first hosted run remains a PR check. |
+
+### Dependency warning
+
+`npm explain node-domexception` traced the warning through the API development toolchain:
+
+```text
+wrangler@4.172.1 → cloudflare@5.2.0 → formdata-node@4.4.1 → node-domexception@1.0.0
+```
+
+The immediate parent pins the deprecated shim. On the tested Node version it exports the native DOMException. The Worker build’s source map contains no module from the shim, and the static page has no dependency on Wrangler. `npm audit --audit-level=high` reported zero vulnerabilities across all severities. **Low maintenance risk.** Track Wrangler’s upstream updates during routine dependency review. No immediate override or package replacement is warranted.
+
+### Remaining risks and gates
+
+Severity below describes the impact **if the corresponding capability is enabled before its controls**. No open high or critical finding was identified in the local Phase 01 surface.
+
+| Severity | Remaining exposure                                                                                                                                                                                     | Gate                                                                                                                     |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Low      | Hosted CI, the Playwright-managed browser and other operating systems have separate runtime dependencies.                                                                                              | First hosted PR run; verify other supported platforms before self-hosted release.                                        |
+| Low      | Automated Chromium checks cannot cover screen-reader behavior, zoom, or cross-browser rendering.                                                                                                       | Phase 02 design acceptance; repeat in Phase 11.                                                                          |
+| High     | Private workspace data needs session security, CSRF, tenant authorization, scoped queries and tested migrations. Dev-server and host access logs need their own redaction and retention review.        | Phase 03 before storing private records; repeat isolation checks in Phases 07–11.                                        |
+| High     | Provider jobs and site audits need quotas, validated provenance, bounded execution and safe egress. Imports, exports, optional AI and offline caches create additional disclosure or execution risks.  | Phases 04–06 before provider access, Phase 09 before data interchange, Phase 10 before admin or offline features.        |
+| Medium   | Production TLS, web response headers, routing, dependency monitoring, broader static analysis, staging tests, backups, recovery, privacy and disclosure processes need operating-environment evidence. | Design routing before Phase 03 auth. Verify technical and operational controls in Phases 11–12 before public deployment. |
+
 ## Scope and decisions
 
 The starting repository was `lhandcolabs-hash/leadora`, checked out at `0b76b2b` on the local `work` branch. Git and the planning pack were already present. The review covered AGENTS.md, START_HERE.md, PHASE_01_PROMPT.md, all four baseline documents, the 25-module roadmap and the original PNG. The upload adds explicit shared-package, formatting, logging and request-boundary requirements. The original skill review and any final public layouts belong to Phase 02. No conflict required an owner override.

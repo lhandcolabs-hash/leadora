@@ -38,7 +38,14 @@ for (const width of [320, 768, 1440, 1920]) {
     await page.keyboard.press("Enter");
     await expect(page.getByText(/This page is exported/)).toBeVisible();
     const scan = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .withTags([
+        "wcag2a",
+        "wcag2aa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22a",
+        "wcag22aa",
+      ])
       .analyze();
     expect(scan.violations).toEqual([]);
   });
