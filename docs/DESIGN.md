@@ -25,3 +25,9 @@ UI UX Pro Max 2.15.0 returned **Product Demo + Features**, **Flat Design**, dens
 - Use a 160ms ease-out transition for color and a 320ms ease-out entry for the hero artwork. Reduced motion disables both and smooth anchor scrolling. Use 3px focus outlines, labeled inputs, disabled state, native disclosure/dialog behavior and text alongside status color. Place persistent help in predictable locations.
 - Compose pages with a skip link, header, one main landmark, sequential headings and footer. Keep cards readable at 320px, permit taps and visible keyboard focus, and keep body copy within a comfortable measure. Tables retain their semantic headings and a named scroll region for narrow screens.
 - Avoid decorative controls, fake social proof, counts and leads, modal-only site navigation, excessive shadows, continuous animation, and alternate styling foundations.
+
+## Website-specific branding polish
+
+The owner approved a separate website lockup for the navbar and footer. Preserve the original official PNG byte-for-byte. Use the supplied white wordmark on dark surfaces and a transparent dark wordmark on light surfaces. Both need the exact monogram, proportions and parent-company attribution. Verify the source alpha channel and crop only its outer margin before producing web derivatives. The logo should sit directly against the theme surface, with clear space provided by the surrounding layout.
+
+The polish retains the static headline and self-hosted fonts. Navigation keeps at least an 8px gap between adjacent controls, compact mobile CTAs share a width, and fine horizontal rules separate the preview's workflow steps. Pointer feedback respects reduced motion. Tooltip descriptions must remain reachable by pointer and dismiss with Escape even when focus is elsewhere.

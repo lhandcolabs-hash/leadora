@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useId,
   useRef,
   useState,
@@ -57,16 +58,29 @@ export function Tooltip({
   description: string;
 }) {
   const [dismissed, setDismissed] = useState(false);
+  const wrapper = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    // A pointer can open the tooltip while keyboard focus is elsewhere.
+    function dismiss(event: globalThis.KeyboardEvent) {
+      if (
+        event.key === "Escape" &&
+        wrapper.current?.matches(":hover, :focus-within")
+      ) {
+        setDismissed(true);
+      }
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, []);
 
   return (
     <span
+      ref={wrapper}
       className="ui-tooltip"
       data-dismissed={dismissed || undefined}
-      onBlur={() => setDismissed(false)}
+      onFocus={() => setDismissed(false)}
       onPointerEnter={() => setDismissed(false)}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") setDismissed(true);
-      }}
     >
       <Button aria-label={label} aria-describedby={id} variant="quiet">
         {label}

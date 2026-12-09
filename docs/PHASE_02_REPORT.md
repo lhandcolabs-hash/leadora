@@ -1,4 +1,42 @@
-# LEADORA · Phase 02 completion and reconciliation
+# LEADORA · Phase 02 owner review
+
+## Current polish revision · 9 December 2026
+
+**Status: visual refinements and regression verification complete. Website logo correction pending.** This revision extends the approved `f632c7ef011be5004c9f6eff319bbcba83ac571d` commit directly on `feat/phase-02-public-site`. The owner-only review Page includes the SHA of the packaged revision, the Windows preview ZIP and six full-page captures.
+
+The navbar uses responsive header height and more consistent link spacing. The hero has tighter spacing below its headline, a slightly more open letter spacing and equal-width actions on narrow phones. Dividers group the workflow steps. Footer spacing scales with screen width. The primary action's 2px hover movement follows the reduced-motion preference. The approved palette, Outfit and Inter, static homepage, local font preload and Phase 01 Worker are preserved.
+
+### Website logo status
+
+The owner approved separate website artwork for the navbar and footer in both themes. The dark theme requires the supplied white wordmark and the light theme requires a transparent dark wordmark with the same monogram, proportions and attribution. The inline rendition was visible. The source PNG was unavailable in the workspace, so its alpha channel and source pixels could not be verified. The current screenshots and export still show the previous white logo plate. Completing this item requires the original website PNG. The original brand asset and its exported copy retain SHA-256 `57f5af81ab908648c692a6e64535d9469df637a37a66dfdf8772ba809b454754`.
+
+### Verification of this revision
+
+- All 15 unit tests and 27 Chromium browser tests passed. The suite retains all 24 baseline browser tests and adds three regressions. Tooltip content remained visible under the pointer and dismissed with Escape for pointer and keyboard users. The named theme control's computed focus indicator reached at least 3:1 contrast against the header in both themes.
+- Browser checks covered 320, 375, 390, 768, 1024, 1440 and 1920 CSS pixels in both themes. Axe reported zero violations under the selected WCAG 2.0–2.2 A/AA rules in the scanned states. Physical devices, manual screen-reader use, Firefox and WebKit remain outside the verified coverage.
+- Prettier, ESLint, strict TypeScript, the production static export, the Worker dry run and workflow validation passed. npm audit reported zero known vulnerabilities. Gitleaks found no secrets in available Git history or the source snapshot. No package or lockfile changed.
+- PR readiness awaits the logo correction and owner review. Hosted CI and production behavior remain unverified. The proposed AGPL-3.0 license and the private vulnerability reporting channel still need owner confirmation. Keep sensitive reports out of public issues.
+
+### Lighthouse on the polished export
+
+Six cold production-homepage navigations used Lighthouse 13.4.0, Chromium 156.0.8078.79, the stock mobile and desktop profiles, simulated throttling and the same loopback preview server. Metrics are per navigation. Medians are computed per column.
+
+| Profile | Run        | Performance |     LCP |  TBT |    CLS |
+| ------- | ---------- | ----------: | ------: | ---: | -----: |
+| Mobile  | 1          |          99 | 1.961 s | 0 ms | 0.0000 |
+| Mobile  | 2          |          99 | 1.966 s | 0 ms | 0.0000 |
+| Mobile  | 3          |          99 | 1.959 s | 0 ms | 0.0000 |
+| Mobile  | **Median** |          99 | 1.961 s | 0 ms | 0.0000 |
+| Desktop | 1          |         100 | 0.451 s | 0 ms | 0.0005 |
+| Desktop | 2          |         100 | 0.455 s | 0 ms | 0.0005 |
+| Desktop | 3          |         100 | 0.447 s | 0 ms | 0.0005 |
+| Desktop | **Median** |         100 | 0.451 s | 0 ms | 0.0005 |
+
+Lighthouse identified `p.hero-summary` as the LCP element on mobile and `h1` on desktop. Both are hero text. Cold transfer was approximately 337 KiB. Accessibility, Best Practices and SEO each scored 100 on every run. These measurements apply to this build with the existing logo. Repeat after integrating the supplied artwork.
+
+## Approved baseline and reconciliation record
+
+The following sections document the earlier acceptance build at `f632c7e`. The current results and review status appear above. The linked screenshot paths now contain this revision's captures.
 
 **9 December 2026 · Local development branch `feat/phase-02-public-site`**
 
