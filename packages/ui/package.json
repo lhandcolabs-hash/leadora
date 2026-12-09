@@ -3,6 +3,12 @@
   "private": true,
   "version": "0.1.0",
   "exports": {
-    "./tokens.css": "./tokens.css"
+    "./tokens.css": "./tokens.css",
+    "./components": "./components.tsx",
+    "./interactive": "./interactive.tsx",
+    "./components.css": "./components.css"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
   }
 }

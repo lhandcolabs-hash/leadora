@@ -17,7 +17,7 @@
     "dev:api": "npm run dev -w @leadora/api",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tests/tsconfig.json",
-    "test": "vitest run apps/api/src",
+    "test": "vitest run apps/api/src packages/ui",
     "test:smoke": "playwright test",
     "build": "npm run build --workspaces --if-present",
     "format:check": "prettier --check ."

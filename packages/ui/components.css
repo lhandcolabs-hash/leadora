@@ -1,0 +1,198 @@
+.ui-button {
+  display: inline-flex;
+  min-height: var(--control-height);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.55rem var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.ui-button svg {
+  flex: none;
+}
+.ui-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.ui-primary:hover {
+  background: var(--primary-hover);
+}
+.ui-secondary {
+  border-color: var(--control-line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.ui-secondary:hover,
+.ui-quiet:hover,
+.ui-tabs [aria-selected="true"] {
+  background: var(--tint);
+}
+.ui-quiet {
+  color: var(--ink);
+}
+.ui-button:active {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.ui-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.ui-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  padding: 0.3rem 0.62rem;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+.ui-field {
+  display: grid;
+  gap: var(--space-2);
+}
+.ui-field label {
+  font-weight: 650;
+}
+.ui-field input {
+  min-height: var(--control-height);
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+}
+.ui-field small {
+  color: var(--muted);
+}
+.ui-field .ui-error,
+.ui-error {
+  color: var(--error);
+}
+.ui-field input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.ui-state,
+.ui-notification {
+  padding: var(--space-4);
+}
+.ui-state {
+  display: grid;
+  gap: var(--space-2);
+}
+.ui-error.ui-state {
+  background: var(--error-surface);
+}
+.ui-tooltip,
+.ui-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.ui-tooltip [role="tooltip"] {
+  position: absolute;
+  inset: 100% auto auto 0;
+  z-index: 1;
+  width: max-content;
+  max-width: min(14rem, 65vw);
+  visibility: hidden;
+  padding: 0.45rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-raised);
+  font-size: 0.8rem;
+}
+.ui-tooltip:hover [role="tooltip"],
+.ui-tooltip:focus-within [role="tooltip"] {
+  visibility: visible;
+}
+.ui-tooltip[data-dismissed] [role="tooltip"] {
+  visibility: hidden;
+}
+.ui-dropdown > summary {
+  min-height: var(--control-height);
+  cursor: pointer;
+}
+.ui-dropdown > div {
+  position: absolute;
+  z-index: 2;
+  min-width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-raised);
+  padding: var(--space-2);
+}
+.ui-dropdown a {
+  display: block;
+  padding: 0.65rem;
+}
+.ui-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: var(--space-6);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-raised);
+}
+.ui-dialog::backdrop {
+  background: #190910ac;
+}
+.ui-dialog form {
+  margin-top: var(--space-6);
+}
+.ui-tabs [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ui-tabs [role="tabpanel"] {
+  padding-block: var(--space-4);
+}
+.ui-skeleton span:last-child {
+  display: block;
+  width: 100%;
+  height: var(--control-height);
+  background: var(--section);
+  border-radius: var(--radius-control);
+}
+.ui-table-wrap {
+  overflow-x: auto;
+}
+.ui-table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: start;
+}
+.ui-table-wrap caption {
+  padding: var(--space-3);
+  text-align: start;
+  font-weight: 650;
+}
+.ui-table-wrap :is(th, td) {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
